@@ -1,0 +1,210 @@
+/* Container */
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+  margin: 0 auto;
+  position: relative;
+  /* Prevent horizontal scrolling if screen is narrow */
+  overflow-x: hidden; 
+}
+
+/* --- 3-Layer Timer --- */
+.timer-container {
+  /* FIXED WIDTH: Matches "The quick brown fox..." (44 chars) + 2 chars padding */
+  width: 46ch; 
+  height: 12px; 
+  background-color: var(--text-white);
+  border-radius: 20px;
+  padding: 2px;
+  
+  /* Moved higher up (was 12vh, now 8vh) */
+  margin-top: 8vh; 
+  margin-bottom: 60px;
+  
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+  /* Ensure it doesn't overflow on mobile */
+  max-width: 90vw; 
+}
+
+.timer-track {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-color);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.timer-bar {
+  height: 100%;
+  background-color: var(--text-white);
+  border-radius: 20px;
+  /* Smooth linear movement */
+  transition: width 0.1s linear, background-color 0.3s ease;
+}
+
+/* --- Typing Area --- */
+.text-display {
+  font-size: 1.6rem; 
+  line-height: 2.6rem;
+  text-align: left; /* Monospace looks better left-aligned or center? Let's keep center for design */
+  text-align: center;
+  
+  margin-bottom: auto; 
+  position: relative;
+  min-height: 100px;
+  
+  /* FIXED WIDTH: Matches the timer exactly */
+  width: 46ch;
+  max-width: 90vw;
+  
+  /* Behaves like a standard paragraph block */
+  display: block; 
+}
+
+.char {
+  position: relative;
+  color: var(--text-white);
+  
+  /* 'pre-wrap' ensures words wrap to the next line naturally 
+     without cutting inside the word */
+  white-space: pre-wrap; 
+  
+  display: inline;
+}
+
+.char.correct {
+  color: var(--correct-green);
+}
+
+.char.wrong {
+  color: var(--error-red);
+}
+
+/* --- Fixed Caret --- */
+.caret {
+  position: absolute;
+  left: -2px;
+  top: 20%; 
+  height: 60%; 
+  width: 2px;
+  background-color: var(--text-white);
+  animation: blink 1s infinite;
+  transition: left 0.1s ease;
+  border-radius: 2px;
+}
+
+.caret.shaking {
+  animation: shake 0.3s ease;
+  background-color: var(--error-red);
+}
+
+/* --- Minimal Virtual Keyboard --- */
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 40px; 
+  opacity: 0.8; 
+  /* Scale down slightly if it's too wide */
+  transform: scale(0.9);
+}
+
+.kb-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.key {
+  width: 40px;
+  height: 40px;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: normal;
+  font-size: 1rem;
+  transition: all 0.15s ease;
+}
+
+.key.space {
+  width: 250px;
+}
+
+.key.active {
+  background-color: var(--text-white);
+  color: var(--bg-color);
+  border-color: var(--text-white);
+  transform: scale(0.95); 
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+/* --- Modal --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(13, 18, 22, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  background-color: var(--text-white);
+  color: var(--bg-color);
+  padding: 50px;
+  border-radius: 4px;
+  text-align: center;
+  width: 450px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+  font-size: 1.4rem;
+  font-weight: bold;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 5px;
+}
+
+button.restart-btn {
+  margin-top: 30px;
+  padding: 12px 30px;
+  background-color: var(--bg-color);
+  color: var(--text-white);
+  border: none;
+  font-family: var(--font-main);
+  font-size: 1.1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: opacity 0.2s;
+}
+
+button.restart-btn:hover {
+  opacity: 0.8;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}

@@ -1,0 +1,25 @@
+:root {
+  --bg-color: #0d1216;
+  --text-white: #fbfafa;
+  --correct-green: #24d546;
+  --error-red: #d50707;
+  --timer-mid: #ffbd59;
+  --font-main: 'Courier Prime', monospace;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-white);
+  font-family: var(--font-main);
+  overflow: hidden; /* Prevent scrolling during game */
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+* {
+  box-sizing: border-box;
+}
